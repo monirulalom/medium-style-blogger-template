@@ -1,0 +1,1777 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='utf-8'/>
+  <meta content='width=device-width, initial-scale=1, shrink-to-fit=no' name='viewport'/>
+  <meta content='IE=edge' http-equiv='X-UA-Compatible'/>
+
+  <!-- Blogger Core Head Content -->
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- Dynamic Page Title -->
+  <b:if cond='data:view.isHomepage'>
+    <title><data:blog.title/></title>
+  <b:elseif cond='data:view.isPost or data:view.isPage'/>
+    <title><data:blog.pageName/> — <data:blog.title/></title>
+  <b:elseif cond='data:view.search.label'/>
+    <title><data:blog.search.label/> — <data:blog.title/></title>
+  <b:elseif cond='data:view.search.query'/>
+    <title>Search: <data:blog.search.query/> — <data:blog.title/></title>
+  <b:else/>
+    <title><data:blog.pageTitle/></title>
+  </b:if>
+
+  <!-- Open Graph & Twitter Meta -->
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <b:if cond='data:view.isSingleItem'>
+    <meta content='article' property='og:type'/>
+    <meta expr:content='data:blog.pageName' property='og:title'/>
+    <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+    <b:if cond='data:blog.metaDescription'>
+      <meta expr:content='data:blog.metaDescription' property='og:description'/>
+    </b:if>
+    <b:if cond='data:blog.postImageUrl'>
+      <meta expr:content='data:blog.postImageUrl' property='og:image'/>
+    </b:if>
+  <b:else/>
+    <meta content='website' property='og:type'/>
+    <meta expr:content='data:blog.title' property='og:title'/>
+    <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  </b:if>
+
+  <!-- Google Fonts: Inter (UI/Sans) & Source Serif 4 (Editorial Serif) -->
+  <link rel='preconnect' href='https://fonts.googleapis.com'/>
+  <link crossorigin='anonymous' rel='preconnect' href='https://fonts.gstatic.com'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap' rel='stylesheet'/>
+
+  <!-- Theme Variables & Styles -->
+  <b:skin><![CDATA[
+/*
+-----------------------------------------------
+Medium Style Blogger Template
+Design: Clean Editorial / Medium.com Inspired
+Version: 1.0.0
+-----------------------------------------------
+*/
+
+/* Variable definitions for Blogger Theme Designer
+   ====================
+   <Group description="Colors">
+     <Variable name="bg.color" description="Background Color" type="color" default="#ffffff" value="#ffffff"/>
+     <Variable name="text.color" description="Primary Text Color" type="color" default="#242424" value="#242424"/>
+     <Variable name="muted.color" description="Secondary Text Color" type="color" default="#6b6b6b" value="#6b6b6b"/>
+     <Variable name="accent.color" description="Accent Color" type="color" default="#1a8917" value="#1a8917"/>
+     <Variable name="accent.hover" description="Accent Hover Color" type="color" default="#156d12" value="#156d12"/>
+     <Variable name="surface.color" description="Surface Background" type="color" default="#f2f2f2" value="#f2f2f2"/>
+     <Variable name="border.color" description="Border Color" type="color" default="#f2f2f2" value="#f2f2f2"/>
+   </Group>
+*/
+
+:root {
+  --bg-color: $(bg.color);
+  --text-color: $(text.color);
+  --muted-color: $(muted.color);
+  --accent-color: $(accent.color);
+  --accent-hover: $(accent.hover);
+  --surface-color: $(surface.color);
+  --border-color: $(border.color);
+  --header-bg: rgba(255, 255, 255, 0.96);
+  --card-hover: rgba(0, 0, 0, 0.02);
+  --code-bg: #f6f6f6;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --max-width-site: 1192px;
+  --max-width-read: 680px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.site-container.is-single {
+  max-width: var(--max-width-read);
+}
+
+.site-container.is-single .feed-layout {
+  grid-template-columns: minmax(0, 680px);
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.site-container.is-single .feed-sidebar {
+  display: none;
+}
+
+/* Reading Progress Bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--accent-color);
+  z-index: 1000;
+  transition: width 0.1s linear;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 57px;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1336px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-color);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--text-color);
+  color: var(--bg-color);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface-color);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0 14px;
+  height: 38px;
+  width: 240px;
+  max-width: 100%;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.header-search:focus-within {
+  background: var(--bg-color);
+  border-color: var(--muted-color);
+}
+
+.header-search svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted-color);
+  flex-shrink: 0;
+}
+
+.header-search input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text-color);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  padding: 0 0 0 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.header-search input[type="search"]::-webkit-search-decoration,
+.header-search input[type="search"]::-webkit-search-cancel-button,
+.header-search input[type="search"]::-webkit-search-results-button,
+.header-search input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  display: none;
+}
+
+.header-search input::placeholder {
+  color: var(--muted-color);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.header-nav-section {
+  display: flex;
+  align-items: center;
+}
+
+.header-nav-section .widget {
+  margin: 0;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-nav a {
+  font-size: 14px;
+  color: var(--muted-color);
+  transition: color 0.15s ease;
+  white-space: nowrap;
+}
+
+.header-nav a:hover {
+  color: var(--text-color);
+}
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  color: var(--muted-color);
+  padding: 6px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-color);
+  color: var(--text-color);
+}
+
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-color);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: none;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.cta-pill:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+}
+
+/* Main Container */
+.site-container {
+  max-width: var(--max-width-site);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Two-Column Feed Layout */
+.feed-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 56px;
+  padding-top: 24px;
+  padding-bottom: 64px;
+  align-items: start;
+}
+
+.feed-main {
+  min-width: 0;
+}
+
+/* Topic Tabs Bar */
+.topic-tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topic-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.topic-tab {
+  font-size: 14px;
+  color: var(--muted-color);
+  padding: 14px 0;
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.topic-tab:hover,
+.topic-tab.active {
+  color: var(--text-color);
+}
+
+.topic-tab.active {
+  border-bottom-color: var(--text-color);
+  font-weight: 500;
+}
+
+/* Archive / Search Banner */
+.archive-header {
+  padding: 20px 0 24px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 8px;
+}
+
+.archive-kicker {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-color);
+  margin-bottom: 6px;
+}
+
+.archive-title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* Story Card (Feed Item) */
+.story-card {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.story-author-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-color);
+}
+
+.story-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-color);
+}
+
+.story-author-name {
+  font-weight: 500;
+}
+
+.story-date {
+  color: var(--muted-color);
+}
+
+.story-body-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.story-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.story-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0 0 6px;
+  color: var(--text-color);
+}
+
+.story-title a:hover {
+  text-decoration: none;
+}
+
+.story-snippet {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--muted-color);
+  margin: 0 0 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.story-thumb {
+  width: 160px;
+  height: 107px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--surface-color);
+}
+
+.story-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.story-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted-color);
+  flex-wrap: wrap;
+}
+
+.pill-tag {
+  display: inline-block;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: background-color 0.15s ease;
+}
+
+.pill-tag:hover {
+  background: var(--border-color);
+}
+
+.story-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted-color);
+  padding: 4px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+.icon-btn:hover,
+.icon-btn.saved {
+  color: var(--text-color);
+}
+
+.icon-btn.saved svg {
+  fill: currentColor;
+}
+
+/* Pagination */
+.blog-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 0;
+  gap: 16px;
+}
+
+.pager-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  font-size: 14px;
+  color: var(--text-color);
+  background: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pager-btn:hover {
+  background: var(--surface-color);
+  border-color: var(--muted-color);
+}
+
+/* Sidebar */
+.feed-sidebar {
+  border-left: 1px solid var(--border-color);
+  padding-left: 36px;
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.sidebar-sticky {
+  position: sticky;
+  top: 81px;
+}
+
+.feed-sidebar .widget {
+  margin: 0 0 36px;
+}
+
+.feed-sidebar .widget > h2,
+.sidebar-heading {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0 0 16px;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-widget {
+  margin-bottom: 36px;
+}
+
+/* Generic Blogger Sidebar Widgets */
+.feed-sidebar .widget ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feed-sidebar .widget input[type="text"],
+.feed-sidebar .widget input[type="search"],
+.feed-sidebar .widget input[type="email"] {
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-size: 14px;
+  outline: none;
+}
+
+.feed-sidebar .widget input[type="submit"],
+.feed-sidebar .widget button {
+  margin-top: 8px;
+  background: var(--accent-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Blogger "Search This Blog" (BlogSearch) Gadget */
+.BlogSearch .widget-content {
+  margin: 0;
+}
+
+.BlogSearch form.gsc-search-box,
+.BlogSearch table.gsc-search-box {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.BlogSearch table.gsc-search-box tbody,
+.BlogSearch table.gsc-search-box tr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.BlogSearch td.gsc-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.BlogSearch td.gsc-input input.gsc-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.BlogSearch td.gsc-input input.gsc-input:focus {
+  background: var(--bg-color);
+  border-color: var(--muted-color);
+}
+
+.BlogSearch td.gsc-search-button {
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.BlogSearch td.gsc-search-button input.gsc-search-button {
+  margin-top: 0;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--text-color);
+  color: var(--bg-color);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.BlogSearch td.gsc-search-button input.gsc-search-button:hover {
+  opacity: 0.85;
+}
+
+.BlogSearch td.gsc-clear-button {
+  display: none;
+}
+
+/* Popular Posts in Sidebar */
+.popular-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  counter-reset: staff-picks;
+}
+
+.popular-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  counter-increment: staff-picks;
+}
+
+.popular-list li::before {
+  content: "0" counter(staff-picks);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--border-color);
+  flex-shrink: 0;
+  min-width: 28px;
+}
+
+.popular-item-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.popular-item-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-color);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.popular-item-title:hover {
+  text-decoration: underline;
+}
+
+.popular-item-snippet {
+  font-size: 13px;
+  color: var(--muted-color);
+  line-height: 1.45;
+}
+
+/* Topics Cloud */
+.topics-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-chip {
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-size: 13px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  line-height: 1.3;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.topic-chip:hover {
+  background: var(--border-color);
+}
+
+/* Saved Reading List */
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saved-empty {
+  font-size: 13px;
+  color: var(--muted-color);
+  line-height: 1.5;
+}
+
+.saved-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.saved-item a:hover {
+  text-decoration: underline;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--muted-color);
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.sidebar-footer a:hover {
+  color: var(--text-color);
+}
+
+/* =========================================
+   SINGLE POST / ARTICLE VIEW
+   ========================================= */
+.article-container {
+  max-width: var(--max-width-read);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.article-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.article-title {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text-color);
+  margin: 0 0 24px;
+}
+
+.article-author-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.article-author-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.article-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-color);
+}
+
+.article-author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.article-author-name {
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.follow-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent-color);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0;
+}
+
+.follow-btn:hover {
+  color: var(--accent-hover);
+}
+
+.article-date-read {
+  font-size: 13px;
+  color: var(--muted-color);
+}
+
+/* Article Action Bar */
+.article-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 36px;
+}
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--muted-color);
+  font-size: 13px;
+  padding: 4px 2px;
+  transition: color 0.15s ease;
+}
+
+.action-btn:hover,
+.action-btn.active {
+  color: var(--text-color);
+}
+
+.action-btn.clapped {
+  color: var(--accent-color);
+}
+
+/* Editorial Post Body */
+.article-body {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--text-color);
+  word-wrap: break-word;
+}
+
+.article-body p {
+  margin: 0 0 1.5em;
+}
+
+.article-body h2 {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 2em 0 0.6em;
+}
+
+.article-body h3 {
+  font-family: var(--font-sans);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.6em 0 0.5em;
+}
+
+.article-body a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.article-body blockquote {
+  margin: 1.8em 0;
+  padding: 4px 0 4px 22px;
+  border-left: 3px solid var(--text-color);
+  font-style: italic;
+  color: var(--text-color);
+}
+
+.article-body ul,
+.article-body ol {
+  margin: 0 0 1.5em;
+  padding-left: 28px;
+}
+
+.article-body li {
+  margin-bottom: 0.5em;
+}
+
+.article-body pre {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--code-bg);
+  padding: 20px;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 1.8em 0;
+}
+
+.article-body code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.article-body pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+.article-body img {
+  margin: 2em auto;
+  border-radius: 2px;
+}
+
+.article-body hr {
+  border: none;
+  text-align: center;
+  margin: 2.5em 0;
+}
+
+.article-body hr::before {
+  content: '...';
+  font-size: 24px;
+  letter-spacing: 0.6em;
+  color: var(--muted-color);
+}
+
+/* Author Bio Footer Card */
+.author-bio-card {
+  margin-top: 48px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.author-bio-info {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.author-bio-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.author-bio-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.author-bio-desc {
+  font-size: 14px;
+  color: var(--muted-color);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Comments Section */
+.comments-section {
+  margin-top: 48px;
+}
+
+.comments-heading {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+
+.comment-block,
+.comments .comment-thread ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.comments .comment {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.comments .comment-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.comments .comment-header .datetime a,
+.comments .comment-header cite a {
+  color: var(--muted-color);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.comments .comment-header cite.user a {
+  color: var(--text-color);
+  font-weight: 600;
+  font-style: normal;
+}
+
+.comments .avatar-image-container {
+  float: left;
+  margin-right: 12px;
+}
+
+.comments .avatar-image-container img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comments .comment-content {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-color);
+  margin: 4px 0 10px;
+}
+
+.comments .comment-actions a,
+.comments .continue a,
+.comments .loadmore a {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--muted-color);
+  margin-right: 14px;
+}
+
+.comments .comment-actions a:hover,
+.comments .continue a:hover {
+  color: var(--text-color);
+}
+
+.comments .comment-replies {
+  padding-left: 28px;
+  border-left: 2px solid var(--border-color);
+  margin-top: 12px;
+}
+
+/* Toast Notification */
+.toast-msg {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text-color);
+  color: var(--bg-color);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 2000;
+}
+
+.toast-msg.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .feed-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .feed-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--border-color);
+    padding-left: 0;
+    padding-top: 32px;
+  }
+
+  .sidebar-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .site-header {
+    padding: 0 14px;
+  }
+
+  .brand-logo span:not(.brand-mark) {
+    font-size: 18px;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-search {
+    width: 130px;
+    height: 34px;
+    padding: 0 10px;
+  }
+
+  .header-nav-section {
+    display: none;
+  }
+
+  .cta-pill {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .site-container {
+    padding: 0 16px;
+  }
+
+  .story-body-grid {
+    gap: 16px;
+  }
+
+  .story-title {
+    font-size: 17px;
+  }
+
+  .story-snippet {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .story-thumb {
+    width: 80px;
+    height: 54px;
+  }
+
+  .article-container {
+    padding: 28px 16px 64px;
+  }
+
+  .article-title {
+    font-size: 30px;
+  }
+
+  .article-body {
+    font-size: 18px;
+  }
+}
+  ]]></b:skin>
+
+  <!-- Layout Editor Skin (Blogger Dashboard Preview) -->
+  <b:template-skin><![CDATA[
+    body#layout .site-header { position: static; }
+    body#layout .feed-layout { display: block; }
+    body#layout .feed-sidebar { border-left: none; padding-left: 0; }
+  ]]></b:template-skin>
+
+</head>
+
+<body>
+  <!-- Reading Progress Bar (Single Post) -->
+  <b:if cond='data:view.isPost'>
+    <div class='reading-progress' id='readingProgress'/>
+  </b:if>
+
+  <!-- Sticky Header -->
+  <header class='site-header'>
+    <div class='header-inner'>
+      <div class='header-left'>
+        <a class='brand-logo' expr:href='data:blog.homepageUrl'>
+          <span class='brand-mark'>M</span>
+          <span><data:blog.title/></span>
+        </a>
+
+        <form action='/search' class='header-search' method='get' role='search'>
+          <svg fill='none' stroke='currentColor' stroke-width='1.8' viewBox='0 0 24 24'>
+            <circle cx='11' cy='11' r='7'/>
+            <path d='M20 20l-3.5-3.5' stroke-linecap='round'/>
+          </svg>
+          <input aria-label='Search' expr:value='data:view.search.query ?: &quot;&quot;' name='q' placeholder='Search' type='search'/>
+        </form>
+      </div>
+
+      <div class='header-right'>
+        <b:section class='header-nav-section' id='header-nav' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='PageList1' locked='false' title='Navigation' type='PageList' version='2' visible='true'>
+            <b:includable id='main'>
+              <nav class='header-nav'>
+                <a expr:href='data:blog.homepageUrl'>Home</a>
+                <b:loop values='data:links' var='link'>
+                  <a expr:href='data:link.href'><data:link.title/></a>
+                </b:loop>
+              </nav>
+            </b:includable>
+            <b:includable id='content'/>
+            <b:includable id='overflowButton'/>
+            <b:includable id='overflowablePageList'/>
+            <b:includable id='pageLink'/>
+            <b:includable id='pageList'/>
+          </b:widget>
+        </b:section>
+
+        <a class='cta-pill' expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;'>Subscribe</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <div class='site-container'>
+    <b:class cond='data:view.isSingleItem' name='is-single'/>
+    <div class='feed-layout'>
+      <main class='feed-main'>
+        <b:if cond='!data:view.isSingleItem'>
+          <b:if cond='data:view.isHomepage'>
+            <div class='topic-tabs'>
+              <a class='topic-tab active' expr:href='data:blog.homepageUrl'>For you</a>
+              <a class='topic-tab' expr:href='data:blog.homepageUrl + &quot;search?max-results=10&quot;'>Latest</a>
+            </div>
+          <b:elseif cond='data:view.search.label'/>
+            <div class='archive-header'>
+              <div class='archive-kicker'>Topic</div>
+              <h1 class='archive-title'><data:blog.search.label/></h1>
+            </div>
+          <b:elseif cond='data:view.search.query'/>
+            <div class='archive-header'>
+              <div class='archive-kicker'>Search results for</div>
+              <h1 class='archive-title'><data:blog.search.query/></h1>
+            </div>
+          </b:if>
+        </b:if>
+
+        <b:section id='main' maxwidgets='1' showaddelement='no'>
+          <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+            <b:includable id='main' var='top'>
+              <b:if cond='data:view.isSingleItem'>
+                <!-- SINGLE POST / PAGE VIEW -->
+                <b:loop values='data:posts' var='post'>
+                  <article class='article-post' itemscope='itemscope' itemtype='https://schema.org/BlogPosting'>
+                    <meta expr:content='data:post.title' itemprop='headline'/>
+                    <meta expr:content='data:post.date.iso8601' itemprop='datePublished'/>
+
+                    <!-- Labels -->
+                    <b:if cond='data:post.labels'>
+                      <div class='article-labels'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='pill-tag' expr:href='data:label.url'><data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </b:if>
+
+                    <!-- Post Title -->
+                    <h1 class='article-title'><data:post.title/></h1>
+
+                    <!-- Author Row -->
+                    <b:if cond='data:view.isPost'>
+                      <div class='article-author-box'>
+                        <div class='article-author-left'>
+                          <b:if cond='data:post.author.authorPhoto.url'>
+                            <img class='article-avatar' expr:alt='data:post.author.name' expr:src='data:post.author.authorPhoto.url'/>
+                          <b:else/>
+                            <div class='article-avatar' style='display:flex;align-items:center;justify-content:center;color:var(--muted-color);'>
+                              <svg fill='none' height='22' stroke='currentColor' stroke-width='1.6' viewBox='0 0 24 24' width='22'>
+                                <path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2' stroke-linecap='round' stroke-linejoin='round'/>
+                                <circle cx='12' cy='7' r='4'/>
+                              </svg>
+                            </div>
+                          </b:if>
+                          <div class='article-author-meta'>
+                            <div class='article-author-name'>
+                              <span itemprop='author'><data:post.author.name/></span>
+                              <button class='follow-btn' onclick='showToast(&quot;Subscribed to updates!&quot;)' type='button'>Follow</button>
+                            </div>
+                            <div class='article-date-read'>
+                              <span class='read-time-target'>4 min read</span>
+                              <span> &#183; </span>
+                              <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Action Bar (Top) -->
+                      <div class='article-action-bar'>
+                        <div class='action-group'>
+                          <button class='action-btn clap-btn' expr:data-id='data:post.id' onclick='handleClap(this)' type='button'>
+                            <svg fill='none' height='20' stroke='currentColor' stroke-width='1.6' viewBox='0 0 24 24' width='20'>
+                              <path d='M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3' stroke-linecap='round' stroke-linejoin='round'/>
+                            </svg>
+                            <span class='clap-count'>0</span>
+                          </button>
+
+                          <a class='action-btn' href='#comments'>
+                            <svg fill='none' height='20' stroke='currentColor' stroke-width='1.6' viewBox='0 0 24 24' width='20'>
+                              <path d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z' stroke-linecap='round' stroke-linejoin='round'/>
+                            </svg>
+                            <span><data:post.numberOfComments/></span>
+                          </a>
+                        </div>
+
+                        <div class='action-group'>
+                          <button aria-label='Save story' class='icon-btn bookmark-btn' expr:data-id='data:post.id' expr:data-title='data:post.title' expr:data-url='data:post.url' onclick='toggleBookmark(this)' type='button'>
+                            <svg fill='none' height='20' stroke='currentColor' stroke-width='1.6' viewBox='0 0 24 24' width='20'>
+                              <path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z' stroke-linecap='round' stroke-linejoin='round'/>
+                            </svg>
+                          </button>
+                          <button aria-label='Share story' class='icon-btn' expr:data-title='data:post.title' expr:data-url='data:post.url' onclick='sharePost(this)' type='button'>
+                            <svg fill='none' height='20' stroke='currentColor' stroke-width='1.6' viewBox='0 0 24 24' width='20'>
+                              <path d='M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13' stroke-linecap='round' stroke-linejoin='round'/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </b:if>
+
+                    <!-- Article Body -->
+                    <div class='article-body' id='articleBody' itemprop='articleBody'>
+                      <data:post.body/>
+                    </div>
+
+                    <!-- Author Bio Card -->
+                    <b:if cond='data:view.isPost'>
+                      <div class='author-bio-card'>
+                        <div class='author-bio-info'>
+                          <b:if cond='data:post.author.authorPhoto.url'>
+                            <img class='author-bio-avatar' expr:alt='data:post.author.name' expr:src='data:post.author.authorPhoto.url'/>
+                          </b:if>
+                          <div>
+                            <h3 class='author-bio-name'>Written by <data:post.author.name/></h3>
+                            <p class='author-bio-desc'>
+                              <b:if cond='data:post.author.aboutMe'>
+                                <data:post.author.aboutMe/>
+                              <b:else/>
+                                Sharing ideas, stories, and perspectives on <data:blog.title/>.
+                              </b:if>
+                            </p>
+                          </div>
+                        </div>
+                        <a class='cta-pill' expr:href='data:blog.homepageUrl'>More stories</a>
+                      </div>
+
+                      <!-- Comments -->
+                      <section class='comments-section' id='comments'>
+                        <h2 class='comments-heading'>Responses (<data:post.numberOfComments/>)</h2>
+                        <b:include data='post' name='commentPicker'/>
+                      </section>
+                    </b:if>
+                  </article>
+                </b:loop>
+
+              <b:else/>
+                <!-- HOMEPAGE / ARCHIVE / SEARCH FEED VIEW -->
+                <b:if cond='data:posts.empty'>
+                  <div style='padding:48px 0;color:var(--muted-color);'>
+                    No stories found.
+                  </div>
+                </b:if>
+
+                <b:loop values='data:posts' var='post'>
+                  <article class='story-card'>
+                    <div class='story-author-row'>
+                      <b:if cond='data:post.author.authorPhoto.url'>
+                        <img class='story-avatar' expr:alt='data:post.author.name' expr:src='data:post.author.authorPhoto.url'/>
+                      </b:if>
+                      <span class='story-author-name'><data:post.author.name/></span>
+                      <span class='story-date'>&#183; <data:post.date/></span>
+                    </div>
+
+                    <div class='story-body-grid'>
+                      <div class='story-text'>
+                        <h2 class='story-title'>
+                          <a expr:href='data:post.url'><data:post.title/></a>
+                        </h2>
+                        <p class='story-snippet'>
+                          <b:eval expr='data:post.snippets.short snippet { length: 160 }'/>
+                        </p>
+
+                        <div class='story-meta-row'>
+                          <div class='story-meta-left'>
+                            <b:if cond='data:post.labels'>
+                              <a class='pill-tag' expr:href='data:post.labels.first.url'>
+                                <data:post.labels.first.name/>
+                              </a>
+                            </b:if>
+                            <span>3 min read</span>
+                          </div>
+
+                          <div class='story-actions'>
+                            <button aria-label='Save story' class='icon-btn bookmark-btn' expr:data-id='data:post.id' expr:data-title='data:post.title' expr:data-url='data:post.url' onclick='toggleBookmark(this)' type='button'>
+                              <svg fill='none' height='18' stroke='currentColor' stroke-width='1.6' viewBox='0 0 24 24' width='18'>
+                                <path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z' stroke-linecap='round' stroke-linejoin='round'/>
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <b:if cond='data:post.featuredImage'>
+                        <a class='story-thumb' expr:href='data:post.url'>
+                          <img expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
+                        </a>
+                      </b:if>
+                    </div>
+                  </article>
+                </b:loop>
+
+                <!-- Pagination -->
+                <div class='blog-pager' id='blog-pager'>
+                  <div>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='pager-btn' expr:href='data:newerPageUrl'>&#8592; Newer stories</a>
+                    </b:if>
+                  </div>
+                  <div>
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='pager-btn' expr:href='data:olderPageUrl'>Older stories &#8594;</a>
+                    </b:if>
+                  </div>
+                </div>
+              </b:if>
+            </b:includable>
+
+            <b:includable id='commentPicker' var='post'>
+              <b:if cond='data:post.allowComments'>
+                <b:include data='post' name='threadedComments'/>
+              </b:if>
+            </b:includable>
+
+            <b:includable id='threadedComments' var='post'>
+              <div class='comments' id='comments-container'>
+                <b:if cond='data:post.commentHtml'>
+                  <data:post.commentHtml/>
+                <b:else/>
+                  <b:if cond='data:post.comments'>
+                    <ol class='comment-block'>
+                      <b:loop values='data:post.comments' var='comment'>
+                        <li class='comment' expr:id='data:comment.anchorName'>
+                          <div class='comment-header'>
+                            <strong><data:comment.author/></strong>
+                            <span class='story-date'>&#183; <data:comment.timestamp/></span>
+                          </div>
+                          <div class='comment-content'><data:comment.body/></div>
+                        </li>
+                      </b:loop>
+                    </ol>
+                  </b:if>
+                </b:if>
+                <b:if cond='data:post.allowNewComments'>
+                  <b:include data='post' name='threadedCommentForm'/>
+                </b:if>
+              </div>
+            </b:includable>
+
+            <b:includable id='threadedCommentForm' var='post'>
+              <div class='comment-form' style='margin-top:24px;'>
+                <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+                <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+                <data:post.cmtfpIframe/>
+                <script type='text/javascript'>BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);</script>
+              </div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </main>
+
+      <!-- Right Sidebar -->
+      <aside class='feed-sidebar'>
+          <div class='sidebar-sticky'>
+            <b:section id='sidebar-widgets' showaddelement='yes'>
+              <!-- Staff Picks / Popular Posts -->
+              <b:widget id='PopularPosts1' locked='false' title='Staff Picks' type='PopularPosts' version='2' visible='true'>
+                <b:includable id='main'>
+                  <b:if cond='data:posts'>
+                    <div class='sidebar-widget'>
+                      <h3 class='sidebar-heading'><data:title/></h3>
+                      <ul class='popular-list'>
+                        <b:loop values='data:posts' var='post'>
+                          <li>
+                            <div class='popular-item-body'>
+                              <a class='popular-item-title' expr:href='data:post.href'><data:post.title/></a>
+                              <b:if cond='data:post.snippet'>
+                                <div class='popular-item-snippet'>
+                                  <b:eval expr='data:post.snippet snippet { length: 85 }'/>
+                                </div>
+                              </b:if>
+                            </div>
+                          </li>
+                        </b:loop>
+                      </ul>
+                    </div>
+                  </b:if>
+                </b:includable>
+              </b:widget>
+
+              <!-- Recommended Topics -->
+              <b:widget id='Label1' locked='false' title='Recommended topics' type='Label' version='2' visible='true'>
+                <b:includable id='main'>
+                  <b:if cond='data:labels'>
+                    <div class='sidebar-widget'>
+                      <h3 class='sidebar-heading'><data:title/></h3>
+                      <div class='topics-cloud'>
+                        <b:loop values='data:labels' var='label'>
+                          <a class='topic-chip' expr:href='data:label.url'><data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </div>
+                  </b:if>
+                </b:includable>
+              </b:widget>
+            </b:section>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+  <!-- Toast Notification -->
+  <div class='toast-msg' id='toastMsg'/>
+
+  <!-- Interactive Scripts -->
+  <script type='text/javascript'>
+  //<![CDATA[
+    (function() {
+      // 1. Reading Progress Bar & Reading Time Calculation
+      var progressBar = document.getElementById('readingProgress');
+      var articleBody = document.getElementById('articleBody');
+      if (articleBody) {
+        var text = articleBody.innerText || articleBody.textContent || '';
+        var wordCount = text.trim().split(/\s+/).filter(Boolean).length;
+        var minutes = Math.max(1, Math.ceil(wordCount / 225));
+        var targets = document.querySelectorAll('.read-time-target');
+        targets.forEach(function(el) {
+          el.textContent = minutes + ' min read';
+        });
+
+        if (progressBar) {
+          window.addEventListener('scroll', function() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+            progressBar.style.width = pct + '%';
+          });
+        }
+      }
+
+      // 3. Bookmarks (Reading List in localStorage)
+      function getBookmarks() {
+        try {
+          return JSON.parse(localStorage.getItem('medium_blogger_bookmarks') || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveBookmarks(items) {
+        localStorage.setItem('medium_blogger_bookmarks', JSON.stringify(items));
+      }
+
+      function syncBookmarkUI() {
+        var bookmarks = getBookmarks();
+        var ids = bookmarks.map(function(b) { return b.id; });
+        document.querySelectorAll('.bookmark-btn').forEach(function(btn) {
+          var id = btn.getAttribute('data-id');
+          if (ids.indexOf(id) !== -1) {
+            btn.classList.add('saved');
+          } else {
+            btn.classList.remove('saved');
+          }
+        });
+
+        var listEl = document.getElementById('savedReadingList');
+        if (listEl) {
+          if (bookmarks.length === 0) {
+            listEl.innerHTML = '<div class="saved-empty">Click the bookmark icon on any story to easily add it to your reading list.</div>';
+          } else {
+            listEl.innerHTML = bookmarks.map(function(item) {
+              return '<div class="saved-item"><a href="' + item.url + '">' + escapeHtml(item.title) + '</a></div>';
+            }).join('');
+          }
+        }
+      }
+
+      function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      window.toggleBookmark = function(btn) {
+        var id = btn.getAttribute('data-id');
+        var title = btn.getAttribute('data-title');
+        var url = btn.getAttribute('data-url');
+        var bookmarks = getBookmarks();
+        var idx = bookmarks.findIndex(function(b) { return b.id === id; });
+        if (idx !== -1) {
+          bookmarks.splice(idx, 1);
+          showToast('Removed from reading list');
+        } else {
+          bookmarks.unshift({ id: id, title: title, url: url });
+          showToast('Saved to reading list');
+        }
+        saveBookmarks(bookmarks);
+        syncBookmarkUI();
+      };
+
+      // 4. Claps Counter (localStorage)
+      window.handleClap = function(btn) {
+        var id = btn.getAttribute('data-id');
+        var key = 'medium_blogger_clap_' + id;
+        var count = parseInt(localStorage.getItem(key) || '0', 10) + 1;
+        localStorage.setItem(key, String(count));
+        var countEl = btn.querySelector('.clap-count');
+        if (countEl) countEl.textContent = count;
+        btn.classList.add('clapped');
+      };
+
+      document.querySelectorAll('.clap-btn').forEach(function(btn) {
+        var id = btn.getAttribute('data-id');
+        var count = parseInt(localStorage.getItem('medium_blogger_clap_' + id) || '0', 10);
+        if (count > 0) {
+          var countEl = btn.querySelector('.clap-count');
+          if (countEl) countEl.textContent = count;
+          btn.classList.add('clapped');
+        }
+      });
+
+      // 5. Share Button
+      window.sharePost = function(btn) {
+        var url = btn.getAttribute('data-url') || window.location.href;
+        var title = btn.getAttribute('data-title') || document.title;
+        if (navigator.share) {
+          navigator.share({ title: title, url: url }).catch(function() {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(function() {
+            showToast('Link copied to clipboard');
+          });
+        }
+      };
+
+      // 6. Toast Helper
+      var toastTimer;
+      window.showToast = function(msg) {
+        var el = document.getElementById('toastMsg');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+          el.classList.remove('show');
+        }, 2400);
+      };
+
+      syncBookmarkUI();
+    })();
+  //]]>
+  </script>
+</body>
+</html>
